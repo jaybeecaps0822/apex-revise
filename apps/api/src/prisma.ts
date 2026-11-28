@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '@prisma/client';
 import { createMockPrisma } from './mockPrisma';
 
 function shouldUseRealDatabase(): boolean {
@@ -11,7 +11,9 @@ let prisma: PrismaClient;
 
 if (shouldUseRealDatabase()) {
   try {
-    prisma = new PrismaClient();
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { PrismaClient: Client } = require('@prisma/client') as typeof import('@prisma/client');
+    prisma = new Client();
   } catch (err) {
     console.warn('[AI Studio] Database not connected — using in-memory mock', err);
     prisma = createMockPrisma() as unknown as PrismaClient;

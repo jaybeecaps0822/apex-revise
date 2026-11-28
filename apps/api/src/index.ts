@@ -39,8 +39,14 @@ export function createApp() {
 
   app.use('/api', notFound);
 
-  const webDistDir = path.resolve(__dirname, '../../web/dist');
-  if (fs.existsSync(webDistDir)) {
+  const webDistDir = [
+    path.resolve(__dirname, 'public'),
+    path.resolve(__dirname, '../../web/dist'),
+    path.resolve(process.cwd(), 'dist/public'),
+    path.resolve(process.cwd(), 'apps/web/dist'),
+  ].find((dir) => fs.existsSync(path.join(dir, 'index.html')));
+
+  if (webDistDir) {
     app.use(express.static(webDistDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(webDistDir, 'index.html'));
